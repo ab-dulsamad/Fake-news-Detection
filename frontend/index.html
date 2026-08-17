@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERITAS - Fake News Detection Suite</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">V</div>
+                <div class="brand-name">VERITAS</div>
+            </div>
+            <div class="server-badge" id="server-status-badge">
+                <span class="status-dot offline" id="status-dot"></span>
+                <span class="status-text" id="status-text">Connecting Server...</span>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" id="btn-tab-text" onclick="switchTab('text')">
+                    <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span>Text Analyzer</span>
+                </button>
+                <button class="nav-item" id="btn-tab-url" onclick="switchTab('url')">
+                    <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                    </svg>
+                    <span>URL Inspector</span>
+                </button>
+                <button class="nav-item" id="btn-tab-model" onclick="switchTab('model')">
+                    <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    <span>Model Workbench</span>
+                </button>
+                <button class="nav-item" id="btn-tab-about" onclick="switchTab('about')">
+                    <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>About System</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Version 1.0.0</p>
+                <p>Fake News Detector Suite</p>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1 id="panel-title-text">News Credibility Assessment</h1>
+                    <p class="subtitle" id="panel-subtitle-text">Cross-reference headlines, body text, and sources using machine learning.</p>
+                </div>
+                <div class="top-bar-right">
+                    <button class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
+                        <span class="theme-toggle-icon" id="theme-toggle-icon">🌙</span>
+                        <span class="theme-toggle-text" id="theme-toggle-text">Midnight OLED</span>
+                    </button>
+                    <div class="model-status">
+                        <span class="badge" id="badge-custom-model">Custom PAC: Active</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Container for Tab Panels -->
+            <div class="workspace-panels">
+
+                <!-- 1. Text Analyzer Panel -->
+                <section class="tab-panel active" id="panel-text">
+                    <div class="grid-layout">
+                        <!-- Left Column: Inputs -->
+                        <div class="card input-card">
+                            <h2>Submit News Content</h2>
+                            <div class="form-group">
+                                <label for="text-headline">Article Headline (Optional)</label>
+                                <input type="text" id="text-headline" placeholder="Paste the news headline here for clickbait analysis..." autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label for="text-body">Article Text Body (Required)</label>
+                                <textarea id="text-body" placeholder="Paste the full article content here. A minimum of two sentences is recommended for high accuracy classification..." rows="12"></textarea>
+                            </div>
+                            <button class="btn btn-primary" id="btn-analyze-text" onclick="runTextAnalysis()">
+                                <span>Analyze Article Content</span>
+                                <span class="spinner hidden" id="spinner-text"></span>
+                            </button>
+                        </div>
+
+                        <!-- Right Column: Results -->
+                        <div class="results-container">
+                            <div class="card results-placeholder" id="text-results-placeholder">
+                                <div class="placeholder-icon">🔍</div>
+                                <h3>Awaiting Analysis</h3>
+                                <p>Provide article text and click 'Analyze Article Content' to generate predictions, sentiment metrics, and styling assessments.</p>
+                            </div>
+
+                            <div class="results-content hidden" id="text-results-content">
+
+                                <!-- Credibility Meter -->
+                                <div class="card meter-card">
+                                    <h3>Composite Credibility Rating</h3>
+                                    <div class="gauge-wrapper">
+                                        <div class="gauge-container">
+                                            <div class="gauge-fill" id="text-gauge-fill"></div>
+                                            <div class="gauge-cover">
+                                                <span class="gauge-val" id="text-gauge-value">0%</span>
+                                                <span class="gauge-lbl" id="text-gauge-label">Unrated</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="meter-explanation" id="text-composite-desc"></p>
+                                </div>
+
+                                <!-- Model Breakdown Cards -->
+                                <div class="model-comparison">
+                                    <!-- Custom Model Card -->
+                                    <div class="card mini-card" style="width: 100%;">
+                                        <h4>Custom ML Classifier (TF-IDF + Calibrated PAC)</h4>
+                                        <div class="mini-score-bar">
+                                            <div class="score-progress" id="custom-score-progress"></div>
+                                        </div>
+                                        <div class="score-labels">
+                                            <span id="custom-pred-label">FAKE</span>
+                                            <span id="custom-prob-value">0% Real</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- NLP Metrics Breakdown -->
+                                <div class="card nlp-metrics-card">
+                                    <h3>Linguistic & Stylistic Diagnostics</h3>
+                                    <div class="metrics-grid">
+                                        <div class="metric-item">
+                                            <span class="metric-label">Clickbait Headline Rating</span>
+                                            <span class="metric-value" id="text-metric-clickbait">Unrated</span>
+                                            <div class="metric-bar"><div class="metric-bar-fill" id="bar-clickbait"></div></div>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span class="metric-label">Capitalization Frequency</span>
+                                            <span class="metric-value" id="text-metric-caps">0%</span>
+                                            <div class="metric-bar"><div class="metric-bar-fill" id="bar-caps"></div></div>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span class="metric-label">Sensational Punctuation</span>
+                                            <span class="metric-value" id="text-metric-punc">0 / K chars</span>
+                                            <div class="metric-bar"><div class="metric-bar-fill" id="bar-punc"></div></div>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span class="metric-label">Vocabulary Diversity</span>
+                                            <span class="metric-value" id="text-metric-diversity">0%</span>
+                                            <div class="metric-bar"><div class="metric-bar-fill" id="bar-diversity"></div></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="sentiment-box">
+                                        <div class="sentiment-header">
+                                            <span>Text Sentiment: <strong id="text-sentiment-value">Neutral</strong></span>
+                                            <span>Readability: <strong id="text-readability-value">Standard</strong></span>
+                                        </div>
+                                        <div class="sentiment-bar">
+                                            <div class="sentiment-part pos" id="sent-pos" style="width: 33%"></div>
+                                            <div class="sentiment-part neu" id="sent-neu" style="width: 34%"></div>
+                                            <div class="sentiment-part neg" id="sent-neg" style="width: 33%"></div>
+                                        </div>
+                                        <div class="sentiment-labels">
+                                            <span class="dot-label pos">Positive</span>
+                                            <span class="dot-label neu">Neutral</span>
+                                            <span class="dot-label neg">Negative</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. URL Inspector Panel -->
+                <section class="tab-panel" id="panel-url">
+                    <div class="grid-layout">
+                        <!-- Left Column: URL Inputs -->
+                        <div class="card input-card">
+                            <h2>Analyze News URL</h2>
+                            <p class="card-desc">Enter the link of a news article to scrape its title, metadata, and body text. The domain will be checked against our credibility index.</p>
+                            <div class="form-group">
+                                <label for="scrape-url">Article URL</label>
+                                <input type="url" id="scrape-url" placeholder="https://www.bbc.com/news/world-..." autocomplete="off">
+                            </div>
+                            <button class="btn btn-primary" id="btn-scrape" onclick="runUrlAnalysis()">
+                                <span>Fetch and Analyze Link</span>
+                                <span class="spinner hidden" id="spinner-url"></span>
+                            </button>
+                        </div>
+
+                        <!-- Right Column: URL Results -->
+                        <div class="results-container">
+                            <div class="card results-placeholder" id="url-results-placeholder">
+                                <div class="placeholder-icon">🔗</div>
+                                <h3>Awaiting URL Input</h3>
+                                <p>Submit a news link and click 'Fetch and Analyze Link' to scrape the article, inspect the source, and analyze the content details.</p>
+                            </div>
+
+                            <div class="results-content hidden" id="url-results-content">
+
+                                <!-- Article Metadata Summary -->
+                                <div class="card article-metadata-card">
+                                    <div class="meta-main">
+                                        <div class="meta-thumb-container" id="meta-thumb-box">
+                                            <img src="" alt="Article Thumbnail" id="meta-thumb">
+                                        </div>
+                                        <div class="meta-info-box">
+                                            <span class="meta-tag" id="meta-domain">domain.com</span>
+                                            <h3 id="meta-title">Article Title</h3>
+                                            <p class="meta-byline">By <strong id="meta-author">Unknown</strong> • <span id="meta-date">Jan 1, 2026</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Domain Trust Check -->
+                                <div class="card domain-trust-card">
+                                    <div class="domain-card-header">
+                                        <h3>Source Credibility Index</h3>
+                                        <span class="trust-indicator" id="domain-category-badge">Reliable</span>
+                                    </div>
+                                    <div class="domain-stats-grid">
+                                        <div class="domain-stat">
+                                            <span class="lbl">Domain Trust</span>
+                                            <span class="val" id="domain-trust-value">50%</span>
+                                        </div>
+                                        <div class="domain-stat">
+                                            <span class="lbl">Political Bias</span>
+                                            <span class="val" id="domain-bias-value">Center</span>
+                                        </div>
+                                    </div>
+                                    <p class="domain-desc" id="domain-desc-text">This domain is not currently indexed in our credibility database.</p>
+                                </div>
+
+                                <!-- Final Credibility rating -->
+                                <div class="card meter-card">
+                                    <h3>Overall Scraped Credibility</h3>
+                                    <div class="gauge-wrapper">
+                                        <div class="gauge-container">
+                                            <div class="gauge-fill" id="url-gauge-fill"></div>
+                                            <div class="gauge-cover">
+                                                <span class="gauge-val" id="url-gauge-value">0%</span>
+                                                <span class="gauge-lbl" id="url-gauge-label">Unrated</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="meter-explanation" id="url-composite-desc"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Model Workbench Panel -->
+                <section class="tab-panel" id="panel-model">
+                    <div class="model-workbench-grid">
+                        <!-- Left Column: Metrics -->
+                        <div class="workbench-left">
+                            <div class="card metrics-overview-card">
+                                <h2>Custom Model Performance</h2>
+                                <p class="card-desc">Evaluation stats calculated from the test split of the local news dataset.</p>
+                                <div class="performance-stats-grid">
+                                    <div class="stat-box">
+                                        <span class="stat-num" id="metric-accuracy">0.00%</span>
+                                        <span class="stat-lbl">Accuracy</span>
+                                    </div>
+                                    <div class="stat-box">
+                                        <span class="stat-num" id="metric-precision">0.00%</span>
+                                        <span class="stat-lbl">Precision</span>
+                                    </div>
+                                    <div class="stat-box">
+                                        <span class="stat-num" id="metric-recall">0.00%</span>
+                                        <span class="stat-lbl">Recall</span>
+                                    </div>
+                                    <div class="stat-box">
+                                        <span class="stat-num" id="metric-f1">0.00%</span>
+                                        <span class="stat-lbl">F1 Score</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card confusion-matrix-card">
+                                <h3>Confusion Matrix</h3>
+                                <p class="card-desc">Binary classification results for predictions vs actual labels on test data.</p>
+                                <div class="cm-grid">
+                                    <div class="cm-cell cm-header"></div>
+                                    <div class="cm-cell cm-header text-right">Actual REAL</div>
+                                    <div class="cm-cell cm-header text-right">Actual FAKE</div>
+                                    
+                                    <div class="cm-cell cm-side-header">Predicted REAL</div>
+                                    <div class="cm-cell cm-value tn" id="cm-tn">0</div>
+                                    <div class="cm-cell cm-value fn" id="cm-fn">0</div>
+                                    
+                                    <div class="cm-cell cm-side-header">Predicted FAKE</div>
+                                    <div class="cm-cell cm-value fp" id="cm-fp">0</div>
+                                    <div class="cm-cell cm-value tp" id="cm-tp">0</div>
+                                </div>
+                                <div class="cm-labels">
+                                    <span class="lbl-tn">TN: True Neg (Correct Real)</span>
+                                    <span class="lbl-fn">FN: False Neg (Missed Fake)</span>
+                                    <span class="lbl-fp">FP: False Pos (Flagged Real)</span>
+                                    <span class="lbl-tp">TP: True Pos (Correct Fake)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Training controls -->
+                        <div class="workbench-right">
+                            <div class="card training-card">
+                                <h2>Training Operations</h2>
+                                <p class="card-desc">Fit a new Logistic Regression classifier on the synthetic training dataset. This processes the news text corpus, extracts TF-IDF vector weights, and saves model parameters.</p>
+                                <div class="data-size-info">
+                                    <p>Dataset Location: <code class="filepath">data/fake_or_real_news.csv</code></p>
+                                    <p>Train Set size: <strong id="val-train-size">0</strong> records</p>
+                                    <p>Test Set size: <strong id="val-test-size">0</strong> records</p>
+                                </div>
+                                <button class="btn btn-secondary" id="btn-train-model" onclick="triggerModelTraining()">
+                                    <span>Retrain Custom Classifier</span>
+                                    <span class="spinner hidden" id="spinner-train"></span>
+                                </button>
+                            </div>
+
+                            <div class="card terminal-card">
+                                <h3>Training Execution Log</h3>
+                                <div class="terminal-body" id="terminal-console">
+                                    <p class="console-line text-muted">[SYSTEM] Core systems idle.</p>
+                                    <p class="console-line text-muted">[SYSTEM] Press 'Retrain Custom Classifier' to begin execution.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. About System Panel -->
+                <section class="tab-panel" id="panel-about">
+                    <div class="about-container">
+                        <!-- Hero Overview Card -->
+                        <div class="card about-hero-card">
+                            <div class="about-hero-header">
+                                <span class="about-hero-badge">VERITAS SYSTEM v1.0</span>
+                                <h2>AI-Powered News Credibility & Fake News Detection System</h2>
+                                <p class="about-hero-desc">An AI-powered platform for detecting and evaluating potentially misleading news content using machine learning, NLP-based content features, web-based article extraction, and domain analysis.</p>
+                            </div>
+                        </div>
+
+                        <!-- Architecture & Features Grid -->
+                        <div class="about-grid">
+                            <!-- Card 1: Core Technologies -->
+                            <div class="card about-card">
+                                <div class="about-card-icon">⚡</div>
+                                <h3>Tech Stack & Implementation</h3>
+                                <ul class="about-tech-list">
+                                    <li><strong>Backend API</strong>: Python FastAPI with Uvicorn server</li>
+                                     <li><strong>Machine Learning</strong>: Scikit-Learn (Rich TF-IDF + Calibrated Classifier)</li>
+                                     <li><strong>Content Analysis</strong>: Misinformation Heuristics, Readability & Clickbait Scoring</li>
+                                     <li><strong>Web Scraper</strong>: BeautifulSoup4 & Requests article extractor</li>
+                                     <li><strong>Frontend Interface</strong>: Glassmorphic HTML5, CSS3 Variables, ES6 JavaScript</li>
+                                 </ul>
+                            </div>
+
+                            <!-- Card 2: Mission & Developer Info -->
+                            <div class="card about-card">
+                                <div class="about-card-icon">🎯</div>
+                                <h3>System Mission</h3>
+                                <p class="about-card-text">VERITAS uses multiple layers of analysis to identify potentially misleading news content. It combines machine learning, NLP-based analysis, content-style features, and domain-level checks to provide an interpretable credibility assessment.</p>
+                                <div class="about-developer-box">
+                                    <div class="dev-avatar">👨‍💻</div>
+                                    <div class="dev-info">
+                                        <h4>Developed as an Academic Project</h4>
+                                        <p>Full-Stack Machine Learning & Natural Language Processing System</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Model & Dataset Card -->
+                        <div class="card about-dataset-card">
+                            <div class="dataset-header">
+                                <div class="about-card-icon">📊</div>
+                                <div>
+                                    <h3>Model & Training Dataset</h3>
+                                    <p class="about-card-text">VERITAS uses labeled news articles containing fake and authentic examples (<code class="filepath">data/fake_or_real_news.csv</code>) to train its text-classification model. TF-IDF feature extraction (unigram & bigram features) and Calibrated Classifier are used as the primary statistical classification pipeline.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pipeline Overview Step Cards -->
+                        <div class="card pipeline-overview-card">
+                            <h3>How VERITAS Evaluates Content</h3>
+                            <div class="pipeline-steps-grid">
+                                <div class="pipeline-step">
+                                    <span class="step-num">01</span>
+                                    <h4>Text Parsing</h4>
+                                    <p>Cleans article content, extracts headlines, and prepares text for analysis.</p>
+                                </div>
+                                <div class="pipeline-step">
+                                    <span class="step-num">02</span>
+                                    <h4>Machine Learning</h4>
+                                    <p>Converts text into TF-IDF features and predicts credibility using Calibrated ML.</p>
+                                </div>
+                                <div class="pipeline-step">
+                                    <span class="step-num">03</span>
+                                    <h4>Deep NLP & Misinformation Analysis</h4>
+                                    <p>Analyzes fabrication disclaimers, medical miracle claims, clickbait signals, and style.</p>
+                                </div>
+                                <div class="pipeline-step">
+                                    <span class="step-num">04</span>
+                                    <h4>Composite Score Output</h4>
+                                    <p>Combines machine-learning probability, stylistic signals, and domain reputation to produce a normalized credibility score.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- System Output Deliverables -->
+                        <div class="card output-summary-card">
+                            <h3>VERITAS System Output & Deliverables</h3>
+                            <div class="output-features-grid">
+                                <div class="output-item">
+                                    <span class="output-badge">Gauge</span>
+                                    <h4>Credibility Rating Score</h4>
+                                    <p>A 0–100 normalized credibility score calculated from the system's combined ML, stylistic, and domain-level signals.</p>
+                                </div>
+                                <div class="output-item">
+                                    <span class="output-badge">Prediction</span>
+                                    <h4>Fake / Authentic Classification</h4>
+                                    <p>Binary outcome label backed by probability distributions from custom ML & misinformation heuristics.</p>
+                                </div>
+                                <div class="output-item">
+                                    <span class="output-badge">Stylistics</span>
+                                    <h4>Text & Style Diagnostics</h4>
+                                    <p>Detailed metrics on headline clickbait rating, capitalization ratio, punctuation density, and sentiment polarity.</p>
+                                </div>
+                                <div class="output-item">
+                                    <span class="output-badge">Reputation</span>
+                                    <h4>Domain Reputation & Bias</h4>
+                                    <p>Cross-referenced domain categorization, political bias rating, and trustworthiness index.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Script Execution -->
+    <script src="app.js"></script>
+</body>
+</html>

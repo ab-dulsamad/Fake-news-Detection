@@ -1,0 +1,177 @@
+{
+  "bbc.com": {
+    "name": "BBC News",
+    "category": "Reliable",
+    "trust_score": 95,
+    "bias": "Center-Left",
+    "description": "British public service broadcaster known for high factuality and neutral reporting."
+  },
+  "bbc.co.uk": {
+    "name": "BBC News (UK)",
+    "category": "Reliable",
+    "trust_score": 95,
+    "bias": "Center-Left",
+    "description": "British public service broadcaster known for high factuality and neutral reporting."
+  },
+  "reuters.com": {
+    "name": "Reuters",
+    "category": "Reliable",
+    "trust_score": 98,
+    "bias": "Center",
+    "description": "International news agency widely recognized as one of the most objective and accurate sources globally."
+  },
+  "apnews.com": {
+    "name": "Associated Press",
+    "category": "Reliable",
+    "trust_score": 98,
+    "bias": "Center",
+    "description": "Non-profit news agency with extremely high standards of factual reporting and neutral framing."
+  },
+  "nytimes.com": {
+    "name": "The New York Times",
+    "category": "Reliable",
+    "trust_score": 90,
+    "bias": "Left-Center",
+    "description": "Renowned American newspaper. Very high reporting standards, though opinion pieces lean progressive."
+  },
+  "wsj.com": {
+    "name": "The Wall Street Journal",
+    "category": "Reliable",
+    "trust_score": 90,
+    "bias": "Right-Center",
+    "description": "Prominent financial newspaper. High accuracy, with opinion columns leaning conservative."
+  },
+  "washingtonpost.com": {
+    "name": "The Washington Post",
+    "category": "Reliable",
+    "trust_score": 90,
+    "bias": "Left-Center",
+    "description": "Major American daily newspaper. Highly factual, editorial stance is generally progressive."
+  },
+  "bloomberg.com": {
+    "name": "Bloomberg News",
+    "category": "Reliable",
+    "trust_score": 95,
+    "bias": "Center",
+    "description": "Global business and financial news agency with strict factual reporting standards."
+  },
+  "economist.com": {
+    "name": "The Economist",
+    "category": "Reliable",
+    "trust_score": 92,
+    "bias": "Center-Right",
+    "description": "UK-based weekly news magazine focusing on economics and politics. Highly analytical and factual."
+  },
+  "npr.org": {
+    "name": "NPR",
+    "category": "Reliable",
+    "trust_score": 92,
+    "bias": "Left-Center",
+    "description": "American public radio network. Highly factual with strong educational and cultural reporting."
+  },
+  "theguardian.com": {
+    "name": "The Guardian",
+    "category": "Reliable",
+    "trust_score": 90,
+    "bias": "Left",
+    "description": "British daily newspaper. Highly factual reporting, editorial stance is distinctly left-leaning."
+  },
+  "cnn.com": {
+    "name": "CNN",
+    "category": "Reliable",
+    "trust_score": 80,
+    "bias": "Left-Center",
+    "description": "Major cable news network. Factual reporting is generally reliable, but coverage can be sensationalist."
+  },
+  "foxnews.com": {
+    "name": "Fox News",
+    "category": "Reliable",
+    "trust_score": 70,
+    "bias": "Right",
+    "description": "Cable news outlet. Reports factually on breaking news, but prime-time opinion programs are highly partisan."
+  },
+  "aljazeera.com": {
+    "name": "Al Jazeera",
+    "category": "Reliable",
+    "trust_score": 85,
+    "bias": "Center-Left",
+    "description": "Qatar-based global broadcaster. Highly detailed coverage of Middle East and international affairs."
+  },
+  "theonion.com": {
+    "name": "The Onion",
+    "category": "Satire",
+    "trust_score": 100,
+    "bias": "Not Applicable",
+    "description": "Satirical news website. All articles are completely fictional and designed as social parody."
+  },
+  "babylonbee.com": {
+    "name": "The Babylon Bee",
+    "category": "Satire",
+    "trust_score": 100,
+    "bias": "Not Applicable",
+    "description": "Satirical website focused on Christian culture and conservative political humor. Fully fictional."
+  },
+  "weeklyworldnews.com": {
+    "name": "Weekly World News",
+    "category": "Satire",
+    "trust_score": 20,
+    "bias": "Not Applicable",
+    "description": "Tabloid publisher known for printing outlandish science fiction claims (e.g. Bat Boy) as humor."
+  },
+  "nationalreport.net": {
+    "name": "National Report",
+    "category": "Satire",
+    "trust_score": 10,
+    "bias": "Not Applicable",
+    "description": "Fake news and satire site that publishes hoaxes designed to trick social media users into outrage."
+  },
+  "infowars.com": {
+    "name": "InfoWars",
+    "category": "Conspiracy",
+    "trust_score": 15,
+    "bias": "Far-Right",
+    "description": "Far-right conspiracy website known for promoting debunked theories, hoaxes, and misinformation."
+  },
+  "naturalnews.com": {
+    "name": "Natural News",
+    "category": "Conspiracy",
+    "trust_score": 20,
+    "bias": "Right",
+    "description": "Anti-science conspiracy site focusing on unverified natural health cures and vaccine misinformation."
+  },
+  "breitbart.com": {
+    "name": "Breitbart News",
+    "category": "Questionable",
+    "trust_score": 50,
+    "bias": "Far-Right",
+    "description": "Far-right news and opinion website. Frequently uses sensational titles and selective framing."
+  },
+  "dailymail.co.uk": {
+    "name": "Daily Mail",
+    "category": "Questionable",
+    "trust_score": 65,
+    "bias": "Right",
+    "description": "British tabloid. Known for sensationalist journalism and has been criticized for factual accuracy."
+  },
+  "rt.com": {
+    "name": "RT (Russia Today)",
+    "category": "State-Media",
+    "trust_score": 40,
+    "bias": "Far-Right",
+    "description": "Russian government-funded broadcaster. Often accused of serving as a propaganda outlet for foreign policy."
+  },
+  "globaltimes.cn": {
+    "name": "Global Times",
+    "category": "State-Media",
+    "trust_score": 45,
+    "bias": "Far-Left",
+    "description": "Chinese state-affiliated daily tabloid. Reflects official government stances and nationalist sentiment."
+  },
+  "wikipedia.org": {
+    "name": "Wikipedia",
+    "category": "Reliable",
+    "trust_score": 90,
+    "bias": "Center",
+    "description": "Collaborative online encyclopedia with extensive moderation, citations, and neutral-point-of-view guidelines."
+  }
+}

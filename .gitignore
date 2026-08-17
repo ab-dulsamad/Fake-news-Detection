@@ -1,0 +1,19 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Model cache & compiled models
+backend/model.pkl
+backend/vectorizer.pkl
+
+# OS metadata
+.DS_Store
+Thumbs.db
